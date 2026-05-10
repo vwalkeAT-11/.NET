@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace session
+{
+    public partial class _Default : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+           
+        }
+
+        protected void btnSession_Click(object sender, EventArgs e)
+        {
+            Session["Name"] = txtName.Text;
+        }
+
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            String result = "";
+            if (Session["Name"] != null)
+            {
+                result += "Session:" + Session["Name"] + "<br>";
+
+            }
+            lblResult.Text = result;
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="session._Default" %>
+
+<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+
+    <main>
+        <section class="row" aria-labelledby="aspnetTitle">
+            <h1 id="aspnetTitle">ASP.NET</h1>
+            <p class="lead">
+                <asp:TextBox ID="txtName" runat="server"></asp:TextBox>
+            </p>
+            <p class="lead">
+                <asp:Button ID="btnSession" runat="server" OnClick="btnSession_Click" Text="save in Session" />
+            </p>
+            <p class="lead">
+                <asp:Button ID="btnSave" runat="server" OnClick="btnSave_Click" Text="show data" />
+            </p>
+            <p class="lead">
+                <asp:Label ID="lblResult" runat="server" Text="Forecolor=&quot;red&quot;"></asp:Label>
+            </p>
+            <p class="lead">&nbsp;</p>
+            <p class="lead">&nbsp;</p>
+            <p class="lead">&nbsp;</p>
+        </section>
+    </main>
+
+</asp:Content>

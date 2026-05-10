@@ -1,0 +1,205 @@
+Q.1) 
+.aspx: 	
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="WebForm1.aspx.cs" Inherits="Slip16_1.WebForm1" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Session Example</title>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <div>
+
+            Enter Name:
+            <asp:TextBox ID="txtName" runat="server"></asp:TextBox>
+
+            <br /><br />
+
+            <asp:Button ID="btnSave" 
+                        runat="server" 
+                        Text="Save to Session" 
+                        OnClick="btnSave_Click" />
+
+            <asp:Button ID="btnGet" 
+                        runat="server" 
+                        Text="Get from Session" 
+                        OnClick="btnGet_Click" />
+
+            <br /><br />
+
+            <asp:Label ID="lblResult" 
+                       runat="server" 
+                       Text="">
+            </asp:Label>
+
+        </div>
+    </form>
+</body>
+</html>using System;
+using System.Web.UI;
+
+aspx.cs: 
+namespace Slip16_1
+{
+    public partial class WebForm1 : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            // Page load event
+        }
+
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            // Store value in Session
+            Session["Username"] = txtName.Text;
+
+            lblResult.Text = "Value stored in Session!";
+        }
+
+        protected void btnGet_Click(object sender, EventArgs e)
+        {
+            // Retrieve value from Session
+            if (Session["Username"] != null)
+            {
+                lblResult.Text = "Stored Name: " + Session["Username"].ToString();
+            }
+            else
+            {
+                lblResult.Text = "Session is empty!";
+            }
+        }
+    }
+}
+
+
+Q.2)
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="WebForm1.aspx.cs" Inherits="Slip16_2.WebForm1" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Product GridView</title>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <asp:GridView ID="GridView1" 
+                      runat="server" 
+                      AutoGenerateColumns="False"
+                      DataKeyNames="Product_ID"
+                      OnRowEditing="GridView1_RowEditing"
+                      OnRowUpdating="GridView1_RowUpdating"
+                      OnRowCancelingEdit="GridView1_RowCancelingEdit"
+                      OnRowDeleting="GridView1_RowDeleting">
+
+            <Columns>
+                <asp:BoundField DataField="Product_ID" HeaderText="ID" ReadOnly="True" />
+                <asp:BoundField DataField="Name" HeaderText="Name" />
+                <asp:BoundField DataField="Price" HeaderText="Price" />
+                <asp:BoundField DataField="Quantity" HeaderText="Quantity" />
+
+                <asp:CommandField ShowEditButton="True" ShowDeleteButton="True" />
+            </Columns>
+
+        </asp:GridView>
+
+    </form>
+</body>
+</html>
+
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace Slip16_2
+{
+    public partial class WebForm1 : Page
+    {
+        SqlConnection con = new SqlConnection(
+            "Data Source=DESKTOPP81M4PG\\SQLEXPRESS;Initial Catalog=Product;Integrated Security=True;"
+        );
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                ShowData();
+            }
+        }
+
+        // Display Data
+        void ShowData()
+        {
+            SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM Product", con);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+
+            GridView1.DataSource = dt;
+            GridView1.DataBind();
+        }
+
+        // Edit
+        protected void GridView1_RowEditing(object sender, GridViewEditEventArgs e)
+        {
+            GridView1.EditIndex = e.NewEditIndex;
+            ShowData();
+        }
+
+        // Cancel Edit
+        protected void GridView1_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        {
+            GridView1.EditIndex = -1;
+            ShowData();
+        }
+
+        // Update Record
+        protected void GridView1_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+            int id = Convert.ToInt32(GridView1.DataKeys[e.RowIndex].Value);
+
+            string name = ((TextBox)GridView1.Rows[e.RowIndex].Cells[1].Controls[0]).Text;
+            string price = ((TextBox)GridView1.Rows[e.RowIndex].Cells[2].Controls[0]).Text;
+            string qty = ((TextBox)GridView1.Rows[e.RowIndex].Cells[3].Controls[0]).Text;
+
+            SqlCommand cmd = new SqlCommand(
+                "UPDATE Product SET Name=@n, Price=@p, Quantity=@q WHERE Product_ID=@id", con);
+
+            cmd.Parameters.AddWithValue("@n", name);
+            cmd.Parameters.AddWithValue("@p", price);
+            cmd.Parameters.AddWithValue("@q", qty);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            con.Open();
+            cmd.ExecuteNonQuery();
+            con.Close();
+
+            GridView1.EditIndex = -1;
+            ShowData();
+        }
+
+        // Delete Record
+        protected void GridView1_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        {
+            int id = Convert.ToInt32(GridView1.DataKeys[e.RowIndex].Value);
+
+            SqlCommand cmd = new SqlCommand(
+                "DELETE FROM Product WHERE Product_ID=@id", con);
+
+            cmd.Parameters.AddWithValue("@id", id);
+
+            con.Open();
+            cmd.ExecuteNonQuery();
+            con.Close();
+
+            ShowData();
+        }
+    }
+}
+

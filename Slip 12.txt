@@ -1,0 +1,190 @@
+Q 1)
+
+.aspx
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="WebForm1.aspx.cs"
+Inherits="Slip12_1.WebForm1" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title></title>
+</head>
+<body>
+<form id="form1" runat="server">
+<div>
+<h2>Application State Demo</h2>
+<asp:Button ID="btnVisit" runat="server" Text="Increase Visitor Count"
+OnClick="btnVisit_Click" />
+<asp:Button ID="btnShow" runat="server" Text="Show Total Visitors"
+OnClick="btnShow_Click" />
+<br /><br />
+<asp:Label ID="lblResult" runat="server"></asp:Label>
+</div>
+</form>
+</body>
+</html>
+
+Aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace Slip12_1
+{
+public partial class WebForm1 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+if (Application["Visitors"] == null)
+{
+Application["Visitors"] = 0;
+}
+}
+protected void btnVisit_Click(object sender, EventArgs e)
+{
+Application.Lock();
+Application["Visitors"] = (int)Application["Visitors"] + 1;
+Application.UnLock();
+lblResult.Text = "Visitor count increased!";
+}
+protected void btnShow_Click(object sender, EventArgs e)
+{
+lblResult.Text = "Total Visitors: " + Application["Visitors"].ToString();
+}
+}
+}
+
+
+
+
+
+Q.2)
+.aspx:
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Slip6_2.aspx.cs"
+Inherits="Slip6_2.Slip6_2" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title></title>
+</head>
+<body>
+<form id="form1" runat="server">
+<div>
+</div>
+<h2>Teacher Employee Information</h2>
+
+<table>
+<tr>
+<td>Id</td>
+<td><asp:TextBox ID="txtId" runat="server"></asp:TextBox></td>
+</tr>
+<tr>
+<td>Name</td>
+<td><asp:TextBox ID="txtName" runat="server"></asp:TextBox></td>
+
+</tr>
+
+<tr>
+<td>Subject</td>
+<td><asp:TextBox ID="txtSubject" runat="server"></asp:TextBox></td>
+</tr>
+
+<tr>
+<td>Mobile</td>
+<td><asp:TextBox ID="txtMobile" runat="server"></asp:TextBox></td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td><asp:TextBox ID="txtEmail" runat="server"></asp:TextBox></td>
+</tr>
+
+<tr>
+<td>Salary</td>
+<td><asp:TextBox ID="txtSalary" runat="server"></asp:TextBox></td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<asp:Button ID="btnInsert" runat="server" Text="Insert" OnClick="btnInsert_Click"/>
+</td>
+</tr>
+
+</table>
+
+<br />
+
+<asp:GridView ID="GridView1" runat="server"
+AutoGenerateColumns="true"></asp:GridView>
+
+</form>
+
+</body>
+</html>
+
+
+
+
+
+aspx.cs:
+
+using System;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace Slip6_2
+{
+public partial class Slip6_2 : System.Web.UI.Page
+{
+SqlConnection con = new SqlConnection("Data
+Source=MANESARKAR\\SQLEXPRESS01;Initial Catalog=Teacher;Integrated
+Security=True");
+
+protected void Page_Load(object sender, EventArgs e)
+{
+if (!IsPostBack)
+{
+DisplayData();
+}
+}
+
+protected void btnInsert_Click(object sender, EventArgs e)
+{
+con.Open();
+
+SqlCommand cmd = new SqlCommand("insert into
+Teacher(Id,Name,Subject,Mobile,Email,Salary)
+values(@Id,@Name,@Subject,@Mobile,@Email,@Salary)", con);
+
+cmd.Parameters.AddWithValue("@Id", txtId.Text);
+cmd.Parameters.AddWithValue("@Name", txtName.Text);
+cmd.Parameters.AddWithValue("@Subject", txtSubject.Text);
+cmd.Parameters.AddWithValue("@Mobile", txtMobile.Text);
+cmd.Parameters.AddWithValue("@Email", txtEmail.Text);
+cmd.Parameters.AddWithValue("@Salary", txtSalary.Text);
+
+cmd.ExecuteNonQuery();
+
+con.Close();
+}
+
+void DisplayData()
+{
+con.Open();
+
+SqlDataAdapter da = new SqlDataAdapter("select * from Teacher", con);
+DataTable dt = new DataTable();
+da.Fill(dt);
+
+GridView1.DataSource = dt;
+GridView1.DataBind();
+
+con.Close();
+}
+}
+}

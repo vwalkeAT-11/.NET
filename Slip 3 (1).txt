@@ -1,0 +1,254 @@
+Q 1)
+
+Default.aspx
+
+
+<%@ Page Title="ListView Transfer" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="ass1.Default" %>
+<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+<h3>ListView 1</h3>
+<asp:ListView ID="ListView1" runat="server">
+<ItemTemplate>
+<asp:CheckBox ID="chkSelect" runat="server" />
+<asp:Label ID="lblName" runat="server"
+Text='<%# Eval("Name") %>'>
+
+</asp:Label>
+<asp:HiddenField ID="hfName" runat="server"
+Value='<%# Eval("Name") %>' />
+<br />
+</ItemTemplate>
+</asp:ListView>
+<br />
+
+<asp:Button ID="btnTransfer" runat="server"
+Text="Transfer Selected >>" OnClick="btnTransfer_Click" />
+<br /><br />
+<h3>ListView 2</h3>
+<asp:ListView ID="ListView2" runat="server">
+<ItemTemplate>
+<%# Eval("Name") %>
+<br />
+</ItemTemplate>
+</asp:ListView>
+ 
+</asp:Content>
+
+
+
+
+
+
+Default.aspx.cs
+
+
+using System;
+using System.Collections.Generic; using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace ass1
+{
+[Serializable] public class Item
+{
+public string Name { get; set; }
+}
+public partial class Default : Page
+{
+private List<Item> List1
+{
+get { return ViewState["List1"] as List<Item>; } set { ViewState["List1"] = value; }
+}
+
+private List<Item> List2
+{
+get { return ViewState["List2"] as List<Item>; } set { ViewState["List2"] = value; }
+}
+
+protected void Page_Load(object sender, EventArgs e)
+{
+if (!IsPostBack)
+{
+List1 = new List<Item>
+{
+new Item { Name = "APPLE" }, new Item { Name = "BANANA" }, new Item { Name = "MANGO" }, new Item { Name = "ORANGE" }
+};
+List2 = new List<Item>();
+
+BindListViews();
+}
+}
+protected void btnTransfer_Click(object sender, EventArgs e)
+{
+List<Item> selectedItems = new List<Item>(); foreach (ListViewItem item in ListView1.Items)
+ 
+{
+CheckBox chk = (CheckBox)item.FindControl("chkSelect"); HiddenField hf = (HiddenField)item.FindControl("hfName");
+
+if (chk != null && chk.Checked)
+{
+selectedItems.Add(new Item { Name = hf.Value });
+}
+}
+// Move items
+foreach (Item i in selectedItems)
+{
+List1.RemoveAll(x => x.Name == i.Name); List2.Add(i);
+}
+BindListViews();
+}
+private void BindListViews()
+{
+ListView1.DataSource = List1; ListView1.DataBind();
+
+ListView2.DataSource = List2; ListView2.DataBind();
+}
+}
+}
+
+
+
+
+
+Q 2)
+
+.aspx:
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Slip8_2.aspx.cs" Inherits="Slip8_2.Slip8_2" %>
+
+
+<!DOCTYPE html>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title>Student Details</title>
+</head>
+<body>
+<form id="form1" runat="server">
+<asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False"
+ 
+DataKeyNames="RollNo" OnRowEditing="GridView1_RowEditing" OnRowCancelingEdit="GridView1_RowCancelingEdit" OnRowUpdating="GridView1_RowUpdating" OnRowDeleting="GridView1_RowDeleting">
+
+<Columns>
+
+
+<asp:BoundField DataField="RollNo" HeaderText="Roll No" ReadOnly="True" />
+<asp:BoundField DataField="Name" HeaderText="Name" />
+<asp:BoundField DataField="MobileNo" HeaderText="Mobile No" />
+<asp:BoundField DataField="Address" HeaderText="Address" />
+<asp:BoundField DataField="Gender" HeaderText="Gender" />
+
+
+<asp:CommandField ShowEditButton="True" ShowDeleteButton="True" />
+
+
+</Columns>
+
+
+</asp:GridView>
+
+
+</form>
+</body>
+</html>
+
+
+
+
+
+aspx.cs:
+
+
+
+using System;
+using System.Collections.Generic; using System.Data;
+using System.Data.SqlClient; using System.Linq;
+using System.Web;
+ 
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+
+namespace Slip8_2
+{
+public partial class Slip8_2 : System.Web.UI.Page
+{
+SqlConnection con = new SqlConnection("Data Source=MANESARKAR\\SQLEXPRESS01;Initial Catalog=Student1;Integrated Security=True");
+protected void Page_Load(object sender, EventArgs e)
+{
+if (!IsPostBack)
+{
+LoadData();
+}
+}
+void LoadData()
+{
+SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM Student", con); DataTable dt = new DataTable();
+da.Fill(dt); GridView1.DataSource = dt; GridView1.DataBind();
+
+}
+
+
+protected void GridView1_RowEditing(object sender, System.Web.UI.WebControls.GridViewEditEventArgs e)
+{
+GridView1.EditIndex = e.NewEditIndex;
+ 
+LoadData();
+}
+
+
+protected void GridView1_RowCancelingEdit(object sender, System.Web.UI.WebControls.GridViewCancelEditEventArgs e)
+{
+GridView1.EditIndex = -1; LoadData();
+}
+
+
+protected void GridView1_RowUpdating(object sender, System.Web.UI.WebControls.GridViewUpdateEventArgs e)
+{
+int RollNo = Convert.ToInt32(GridView1.DataKeys[e.RowIndex].Value);
+
+
+string Name = ((System.Web.UI.WebControls.TextBox)GridView1.Rows[e.RowIndex].Cells[1].Controls[0]
+).Text;
+
+
+string MobileNo = ((System.Web.UI.WebControls.TextBox)GridView1.Rows[e.RowIndex].Cells[2].Controls[0]
+).Text;
+
+
+string Address = ((System.Web.UI.WebControls.TextBox)GridView1.Rows[e.RowIndex].Cells[3].Controls[0]
+).Text;
+
+
+string Gender = ((System.Web.UI.WebControls.TextBox)GridView1.Rows[e.RowIndex].Cells[4].Controls[0]
+).Text;
+
+
+con.Open();
+ 
+SqlCommand cmd = new SqlCommand("UPDATE Student SET Name=@Name, MobileNo=@MobileNo,Address=@Address, Gender=@Gender WHERE RollNo=@RollNo", con);
+
+
+cmd.Parameters.AddWithValue("@Name", Name); cmd.Parameters.AddWithValue("@Address", Address); cmd.Parameters.AddWithValue("@MobileNo", MobileNo); cmd.Parameters.AddWithValue("@Gender", Gender);
+
+cmd.Parameters.AddWithValue("@RollNo", RollNo); cmd.ExecuteNonQuery();
+con.Close();
+
+
+GridView1.EditIndex = -1; LoadData();
+
+}
+
+
+protected void GridView1_RowDeleting(object sender, System.Web.UI.WebControls.GridViewDeleteEventArgs e)
+{
+int RollNo = Convert.ToInt32(GridView1.DataKeys[e.RowIndex].Value);
+
+
+con.Open();
+SqlCommand cmd = new SqlCommand("DELETE FROM Student WHERE RollNo=@RollNo", con);
+cmd.Parameters.AddWithValue("@RollNo", RollNo); cmd.ExecuteNonQuery();
+con.Close(); LoadData();
+}
+}
+ 
+}
+

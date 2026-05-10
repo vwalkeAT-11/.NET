@@ -1,0 +1,139 @@
+
+
+
+
+
+
+
+
+Q2) 
+
+<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="question5._Default" %>
+
+<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+
+    <main>
+        <section class="row" aria-labelledby="aspnetTitle">
+            <h1 id="aspnetTitle">
+                <asp:Label ID="lblTitle" runat="server" Text="Online Quiz"></asp:Label>
+            </h1>
+            <p>
+                <asp:Label ID="lblQ1" runat="server" Text="What is Capital of India"></asp:Label>
+            </p>
+            <p>
+                <asp:RadioButtonList ID="rbQ1" runat="server">
+                    <asp:ListItem>Delhi</asp:ListItem>
+                    <asp:ListItem>Mumbai</asp:ListItem>
+                    <asp:ListItem>Pune</asp:ListItem>
+                    <asp:ListItem>Chennai</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p>&nbsp;</p>
+            <p>
+                <asp:Label ID="lblQ2" runat="server" Text="What is Language is used for Asp.net"></asp:Label>
+            </p>
+            <p>
+                <asp:RadioButtonList ID="rbQ2" runat="server">
+                    <asp:ListItem>C#</asp:ListItem>
+                    <asp:ListItem>Python</asp:ListItem>
+                    <asp:ListItem>PHP</asp:ListItem>
+                    <asp:ListItem>Ruby</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p>
+                <asp:Label ID="lblQ3" runat="server" Text="What is not Database"></asp:Label>
+                <asp:RadioButtonList ID="rbQ3" runat="server">
+                    <asp:ListItem>MySQL</asp:ListItem>
+                    <asp:ListItem>Oracle</asp:ListItem>
+                    <asp:ListItem>HTML</asp:ListItem>
+                    <asp:ListItem>SQL</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p>
+                <asp:Label ID="lblQ4" runat="server" Text="Which Protocol is Stateless"></asp:Label>
+            </p>
+            <p>
+                <asp:RadioButtonList ID="rbQ4" runat="server">
+                    <asp:ListItem>HTTP</asp:ListItem>
+                    <asp:ListItem>FTP</asp:ListItem>
+                    <asp:ListItem>SMTP</asp:ListItem>
+                    <asp:ListItem>TCP</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p></p>
+            <p></p>
+            <p>
+                <asp:Label ID="lblQ5" runat="server" Text="Which Control used to select the one option"></asp:Label>
+            </p>
+            <p>&nbsp;</p>
+            <p>
+                <asp:RadioButtonList ID="rbQ5" runat="server">
+                    <asp:ListItem>RadioButton</asp:ListItem>
+                    <asp:ListItem>CheckBox</asp:ListItem>
+                    <asp:ListItem>TextBox</asp:ListItem>
+                    <asp:ListItem>Label</asp:ListItem>
+                </asp:RadioButtonList>
+            </p>
+            <p>&nbsp;</p>
+            <p>
+                <asp:Button ID="btnSubmit" runat="server" Text="SubmitQuiz" OnClick="btnSubmit_Click"  />
+            </p>
+            <p>
+                <asp:Label ID="lblResult" runat="server" Text="[lblResults]"></asp:Label>
+            </p>
+            <p>&nbsp;</p>
+            <p>&nbsp;</p>
+        </section>
+    <div class="row">
+            <section class="col-md-4" aria-labelledby="gettingStartedTitle">
+                <h2>&nbsp; </h2>
+            </section>
+        </div>
+    </main>
+
+</asp:Content>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace question5
+{
+    public partial class _Default : Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+       
+
+        protected void btnSubmit_Click(object sender, EventArgs e)
+        {
+            int score = 0;
+            if (rbQ1.SelectedValue == "Delhi") score++;
+            if (rbQ2.SelectedValue == "C#") score++;
+            if (rbQ3.SelectedValue == "HTML") score++;
+            if (rbQ4.SelectedValue == "HTTP") score++;
+            if (rbQ5.SelectedValue == "RadioButton") score++;
+
+            lblResult.Text = "You answered" + score + "Out of 5 questions correctly";
+
+        }
+    }
+}

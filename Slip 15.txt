@@ -1,0 +1,139 @@
+Q 1)
+
+.aspx
+
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="WebForm1.aspx.cs"
+Inherits="Slip15_1.WebForm1" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title></title>
+</head>
+<body>
+<form id="form1" runat="server">
+<div>
+<h2>View State Demo</h2>
+Enter Text:
+<asp:TextBox ID="txtData" runat="server"></asp:TextBox>
+<br /><br />
+<asp:Button ID="btnSave" runat="server" Text="Save in ViewState"
+OnClick="btnSave_Click" />
+<asp:Button ID="btnShow" runat="server" Text="Show ViewState Data"
+OnClick="btnShow_Click" />
+<br /><br />
+<asp:Label ID="lblResult" runat="server"></asp:Label>
+</div>
+</form>
+</body>
+</html>
+
+
+
+Aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace Slip15_1
+{
+public partial class WebForm1 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+}
+protected void btnSave_Click(object sender, EventArgs e)
+{
+ViewState["UserData"] = txtData.Text;
+lblResult.Text = "Data saved in ViewState!";
+
+}
+protected void btnShow_Click(object sender, EventArgs e)
+{
+if (ViewState["UserData"] != null)
+{
+lblResult.Text = "Stored Data: " + ViewState["UserData"].ToString();
+}
+else
+{
+lblResult.Text = "No data found!";
+}
+}
+}
+}
+Output:
+
+Q.2)
+
+.aspx:
+
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Slip4_1.aspx.cs"
+Inherits="Slip4_1.Slip4_1" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title></title>
+</head>
+<body>
+<form id="form1" runat="server">
+<div>
+<asp:Label ID="Name" runat="server" Text="Name"></asp:Label>
+<asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
+<asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server"
+ErrorMessage="RequiredFieldValidator"
+ControlToValidate="TextBox1"></asp:RequiredFieldValidator><br />
+
+<asp:Label ID="Email" runat="server" Text="Email"></asp:Label>
+<asp:TextBox ID="TextBox2" runat="server"></asp:TextBox>
+<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server"
+ErrorMessage="RegularExpressionValidator"
+ControlToValidate="TextBox2"></asp:RegularExpressionValidator><br />
+<asp:Label ID="Roll_no" runat="server" Text="Roll_no"></asp:Label>
+<asp:TextBox ID="TextBox3" runat="server"></asp:TextBox>
+<asp:RangeValidator ID="RangeValidator1" runat="server"
+ErrorMessage="RangeValidator"
+ControlToValidate="TextBox3"></asp:RangeValidator><br />
+
+<asp:Label ID="Password" runat="server" Text="Password"></asp:Label>
+<asp:TextBox ID="TextBox4" runat="server"></asp:TextBox>
+<asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server"
+ErrorMessage="RequiredFieldValidator"
+ControlToValidate="TextBox4"></asp:RequiredFieldValidator><br />
+<asp:Button ID="Button1" runat="server" Text="Submit" OnClick="Button1_Click"
+/>
+
+</div>
+</form>
+</body>
+</html>
+
+
+
+aspx.cs:
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace Slip4_1
+{
+public partial class Slip4_1 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+}
+
+protected void Button1_Click(object sender, EventArgs e)
+{
+if (Page.IsValid)
+{
+Response.Write("Form submitted Successfully");
+}
+}
+}
+}

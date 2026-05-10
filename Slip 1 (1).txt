@@ -1,0 +1,177 @@
+Q 1)
+<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="q3._Default" %>
+<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+<main>
+</main>
+<table style="width:100%;">
+<tr>
+<td style="height: 21px; width: 258px">Enter&nbsp; Name<br />
+<br />
+</td>
+<td style="height: 21px; width: 154px">
+<asp:TextBox ID="TextBox1" runat="server" Width="240px"></asp:TextBox>
+</td>
+<td style="height: 21px"></td>
+</tr>
+<tr>
+<td style="width: 258px; height: 36px;">
+<br />
+</td>
+<td style="width: 154px; height: 36px;">
+<asp:Button ID="Button1" runat="server" OnClick="Button1_Click1" Text="See State" />
+</td>
+<td style="height: 36px"></td>
+</tr>
+<tr>
+<td style="height: 40px; width: 258px">
+<asp:Label ID="b2" runat="server" Text="view state"></asp:Label>
+<br />
+<br />
+</td>
+<td style="height: 40px; width: 154px">
+<br />
+</td>
+<td style="height: 40px"></td>
+</tr>
+<tr>
+<td style="height: 40px; width: 258px">
+<asp:Label ID="a1" runat="server" Text="sessions view"></asp:Label>
+<br />
+<br />
+</td>
+<td style="height: 40px; width: 154px">&nbsp;</td>
+<td style="height: 40px">&nbsp;</td>
+</tr>
+</table>
+</asp:Content>
+
+
+
+
+
+
+Default.aspx.cs
+using System;
+using System.Web.UI;
+
+namespace q3
+{
+public partial class _Default : Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+if (Session["count"] == null)
+{
+Session["count"] = 1;
+}
+else
+{
+Session["count"] = (int)Session["count"] + 1;
+}
+
+a1.Text = "Session visit count: " + Session["count"];
+}
+protected void Button1_Click1(object sender, EventArgs e)
+{
+ViewState["username"] = TextBox1.Text;
+b2.Text = "Name stored using ViewState: " + ViewState["username"];
+}
+}
+}
+
+
+
+
+
+Q 2)
+
+Default.aspx
+
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="que5._Default" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+<title>Quiz Application</title>
+</head>
+<body>
+<form id="form1" runat="server">
+
+<h2>Online Quiz</h2>
+<!-- Q1 -->
+<b>Q1. Who developed .NET?</b>
+<asp:RadioButtonList ID="rblQ1" runat="server">
+<asp:ListItem>Microsoft</asp:ListItem>
+<asp:ListItem>Google</asp:ListItem>
+<asp:ListItem>Apple</asp:ListItem>
+<asp:ListItem>IBM</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<!-- Q2 -->
+<b>Q2. Which language is used in ASP.NET?</b>
+<asp:RadioButtonList ID="rblQ2" runat="server">
+<asp:ListItem>C#</asp:ListItem>
+<asp:ListItem>Java</asp:ListItem>
+<asp:ListItem>Python</asp:ListItem>
+<asp:ListItem>PHP</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<!-- Q3 -->
+<b>Q3. ASP.NET is part of?</b>
+<asp:RadioButtonList ID="rblQ3" runat="server">
+<asp:ListItem>.NET Framework</asp:ListItem>
+<asp:ListItem>Java Framework</asp:ListItem>
+<asp:ListItem>Python Framework</asp:ListItem>
+<asp:ListItem>None</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<!-- Q4 -->
+<b>Q4. Which control is used to display data?</b>
+<asp:RadioButtonList ID="rblQ4" runat="server">
+<asp:ListItem>GridView</asp:ListItem>
+ 
+<asp:ListItem>Label</asp:ListItem>
+<asp:ListItem>TextBox</asp:ListItem>
+<asp:ListItem>Button</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<!-- Q5 -->
+<b>Q5. ASP.NET supports?</b>
+<asp:RadioButtonList ID="rblQ5" runat="server">
+<asp:ListItem>Web Forms</asp:ListItem>
+<asp:ListItem>MVC</asp:ListItem>
+<asp:ListItem>Web API</asp:ListItem>
+<asp:ListItem>All of the above</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<!-- Button -->
+<asp:Button ID="btnSubmit" runat="server" Text="Submit" OnClick="btnSubmit_Click" />
+
+<br /><br />
+<!-- Result -->
+<asp:Label ID="lblResult" runat="server" ForeColor="Green"></asp:Label>
+</form>
+</body></html>
+
+Default.aspx.cs
+using System;
+using System.Web.UI;
+namespace que5
+{
+public partial class _Default : Page
+{
+protected void btnSubmit_Click(object sender, EventArgs e)
+{
+int score = 0;
+
+if (rblQ1.SelectedValue == "Microsoft") score++;
+if (rblQ2.SelectedValue == "C#") score++;
+if (rblQ3.SelectedValue == ".NET Framework") score++;
+
+if (rblQ4.SelectedValue == "GridView") score++;
+if (rblQ5.SelectedValue == "All of the above") score++;
+
+lblResult.Text = "You answered " + score + " out of 5 questions correctly.";
+}
+}
+}

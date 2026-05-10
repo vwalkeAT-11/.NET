@@ -1,0 +1,214 @@
+
+Q.39) Write web application in ASP.Net take two buttons on the page, a text box to
+enter string and a label todisplay the text stored from last session.
+.aspx
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Slip2_1.aspx.cs"
+Inherits="Slip_2_1.Slip2_1" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title>Session State Example</title>
+<style>
+body{
+font-family:Arial;
+background-color:aquamarine;
+}
+.box{
+width:400px;
+margin:100px auto;
+padding:20px;
+background:white;
+border-radius:10px;
+box-shadow:0px 0px 10px grey;
+text-align:center;
+
+}
+h2{
+color:darkblue;
+}
+</style>
+</head>
+<body>
+<form id="form1" runat="server">
+<div class="box">
+<h2>Session State Demo</h2>
+Enter Text:
+<br></br>
+<asp:TextBox ID="txtInput" runat="server" Width="250px"></asp:TextBox>
+<br></br>
+<asp:Button ID="btnSave" runat="server" Text="Save in Session"
+OnClick="btnSave_Click" />
+<asp:Button ID="Button2" runat="server" Text="Show in Session"
+OnClick="Button2_Click" />
+<br></br>
+<asp:Label ID="Label1" runat="server"
+Font-Bold="true" ForeColor="Green"></asp:Label>
+</div>
+</form>
+</body>
+</html>
+aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using static System.Collections.Specialized.BitVector32;
+namespace Slip_2_1
+{
+public partial class Slip2_1 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+}
+
+protected void btnSave_Click(object sender, EventArgs e)
+{
+Session["UserText"] = txtInput.Text;
+Label1.Text = "Text Saved in Session Successfully!";
+}
+protected void Button2_Click(object sender, EventArgs e)
+{
+if (Session["UserText"] != null)
+{
+Label1.Text = "Text From Last Session: " + Session["UserText"].ToString();
+}
+else
+{
+Label1.Text = "No Text Found in Session!";
+}
+}
+}
+}
+
+Q.40) Create an ASP.Net application, which show to the user 5-10 quiz questions. All
+questions have 4 possible options and one right option exactly. Application counts and
+shows to the user how many right answers were right and shows the result to user.
+.aspx
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Slip1_2.aspx.cs"
+Inherits="Slip1_2.Slip1_2" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<title>Slip1_Q2 Online Quize Application</title>
+<style>
+body{
+font-family:Arial;
+background-color:#ff6a00
+}
+.quize-box{
+
+width:600px;
+margin:50px auto;
+padding:20px;
+background:white;
+border-radius:10px;
+box-shadow:0PX 0PX 10PX gray;
+}
+h2{
+text-align:center;
+color:darkblue;
+}
+.result{
+font-size:18px;
+font-weight:bold;
+color:green;
+}
+</style>
+</head>
+<body>
+<form id="form1" runat="server">
+<div class="quize-box">
+<h2>Online Quiz</h2>
+<h4>1. What is the full form of CPU -</h4>
+<asp:RadioButtonList ID="Q1" runat="server">
+<asp:ListItem Value="A">Central Processing Unit</asp:ListItem>
+<asp:ListItem Value="B">Central Program Unit</asp:ListItem>
+<asp:ListItem Value="C">Control Processing Unit</asp:ListItem>
+<asp:ListItem Value="D">Computer Processing Unit</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<h4>2. Which language is used for ASP.NET? -</h4>
+<asp:RadioButtonList ID="Q2" runat="server">
+<asp:ListItem Value="A">C#</asp:ListItem>
+<asp:ListItem Value="B">Java</asp:ListItem>
+<asp:ListItem Value="C">Python</asp:ListItem>
+<asp:ListItem Value="D">PHP</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<h4>3. Which is not an OS? -</h4>
+<asp:RadioButtonList ID="Q3" runat="server">
+<asp:ListItem Value="A">Oracle</asp:ListItem>
+<asp:ListItem Value="B">Windows</asp:ListItem>
+<asp:ListItem Value="C">Linux</asp:ListItem>
+<asp:ListItem Value="D">macOs</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+
+<h4>4. .NET framework developed by? -</h4>
+<asp:RadioButtonList ID="Q4" runat="server">
+<asp:ListItem Value="A">Microsoft</asp:ListItem>
+<asp:ListItem Value="B">Google</asp:ListItem>
+<asp:ListItem Value="C">IBM</asp:ListItem>
+<asp:ListItem Value="D">Apple</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<h4>5. Which protocol is used for web? -</h4>
+<asp:RadioButtonList ID="Q5" runat="server">
+<asp:ListItem Value="A">HTTP</asp:ListItem>
+<asp:ListItem Value="B">FTP</asp:ListItem>
+<asp:ListItem Value="C">SMTP</asp:ListItem>
+<asp:ListItem Value="D">SNMP</asp:ListItem>
+</asp:RadioButtonList>
+<br />
+<asp:Button ID="ButtonSubmit" runat="server" Text="Submit Quiz"
+OnClick="ButtonSubmit_Click"/>
+<br /><br />
+<asp:Label ID="LalResult" runat="server" CssClass="result"></asp:Label>
+</div>
+</form>
+</body>
+</html>
+aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace Slip1_2
+{
+public partial class Slip1_2 : System.Web.UI.Page
+{
+protected void Page_Load(object sender, EventArgs e)
+{
+}
+protected void ButtonSubmit_Click(object sender, EventArgs e)
+{
+int score = 0;
+
+if (Q1.SelectedValue == "A")
+{
+score++;
+}
+if (Q2.SelectedValue == "A")
+{
+score++;
+}
+if (Q3.SelectedValue == "A")
+{
+score++;
+}
+if (Q4.SelectedValue == "A")
+{
+score++;
+}
+if (Q5.SelectedValue == "A")
+{
+score++;
+}
+LalResult.Text= score.ToString();
+}
+}
+}
